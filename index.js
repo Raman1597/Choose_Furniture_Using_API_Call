@@ -18,3 +18,38 @@ let furnitureData = [
   { name: "Bench", price: "₹4,500", type: "Outdoor" },
   { name: "Swing Chair", price: "₹9,000", type: "Outdoor" }
 ]
+
+function displayData(data) {
+  const container = document.getElementById('cardContainer')
+  container.innerHTML = ''
+
+  data.map(item => {
+    const card = document.createElement('div')
+
+    card.style.border = '1px solid black'
+    card.style.padding = '10px'
+    card.style.margin = '10px'
+    card.style.width = '200px'
+    card.style.display = 'inline-block'
+
+    card.innerHTML = `
+      <h3>${item.name}</h3>
+      <p>Price: ${item.price}</p>
+      <p>Type: ${item.type}</p>
+    `
+
+    container.appendChild(card)
+  })
+}
+
+document.getElementById('search').addEventListener('input', function(e) {
+  const value = e.target.value.toLowerCase()
+
+  const filtered = furnitureData.filter(item =>
+    item.name.toLowerCase().includes(value)
+  )
+
+  displayData(filtered)
+})
+
+displayData(furnitureData)
